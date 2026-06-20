@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Niger VTU</title>
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+margin:0;
+padding:0;
+}
+.container{
+max-width:400px;
+margin:50px auto;
+background:#fff;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.1);
+}
+h2{text-align:center;color:#0a7d32;}
+input,select,button{
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:5px;
+}
+button{
+background:#0a7d32;
+color:#fff;
+border:none;
+cursor:pointer;
+}
+button:hover{
+background:#086628;
+}
+.hidden{
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div id="register">
+<h2>Register</h2>
+<input type="text" id="name" placeholder="Full Name">
+<input type="email" id="email" placeholder="Email">
+<input type="password" id="password" placeholder="Password">
+<button onclick="register()">Create Account</button>
+<p>Ka riga kana da account?
+<a href="#" onclick="showLogin()">Login</a></p>
+</div>
+
+<div id="login" class="hidden">
+<h2>Login</h2>
+<input type="email" id="loginEmail" placeholder="Email">
+<input type="password" id="loginPassword" placeholder="Password">
+<button onclick="login()">Login</button>
+<p>Baka da account?
+<a href="#" onclick="showRegister()">Register</a></p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h2>Dashboard</h2>
+<p><b>Wallet:</b> ₦10,000</p>
+
+<select>
+<option>MTN</option>
+<option>Airtel</option>
+<option>Moov</option>
+<option>Niger Telecom</option>
+</select>
+
+<input type="number" placeholder="Phone Number">
+<input type="number" placeholder="Amount">
+
+<button>Buy Airtime</button>
+<button>Buy Data</button>
+<button onclick="logout()">Logout</button>
+</div>
+
+</div>
+
+<script>
+function register(){
+alert("Account Created Successfully");
+showLogin();
+}
+
+function login(){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("dashboard").classList.remove("hidden");
+}
+
+function logout(){
+document.getElementById("dashboard").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+function showLogin(){
+document.getElementById("register").classList.add("hidden");
+document.getElementById("login").classList.remove("hidden");
+}
+
+function showRegister(){
+document.getElementById("login").classList.add("hidden");
+document.getElementById("register").classList.remove("hidden");
+}
+</script>
+
+</body>
+  </html>
